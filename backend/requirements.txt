@@ -1,6 +1,10 @@
 fastapi>=0.110
 uvicorn[standard]>=0.27
 pydantic>=2.6
+# Persistence: used only when DATABASE_URL is set (e.g. Render Postgres).
+# Without it the app stores decisions in a local JSON file.
+sqlalchemy>=2.0
+psycopg[binary]>=3.1
 # Optional: enables the LLM narrative layer. Falls back to a deterministic
 # heuristic when not installed or when ANTHROPIC_API_KEY is unset.
 anthropic>=0.40

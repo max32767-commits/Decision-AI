@@ -27,7 +27,11 @@ _FRONTEND_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "frontend")
 
 @app.get("/api/health")
 def health() -> dict:
-    return {"status": "ok", "llm": bool(os.environ.get("ANTHROPIC_API_KEY"))}
+    return {
+        "status": "ok",
+        "llm": bool(os.environ.get("ANTHROPIC_API_KEY")),
+        "storage": storage.BACKEND,
+    }
 
 
 @app.get("/api/domains")

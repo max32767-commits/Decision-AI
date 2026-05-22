@@ -13,7 +13,19 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: "3.11.9"
+      # 데이터 영속화: 아래 Postgres 연결 문자열을 자동 주입.
+      # (미설정 시 앱은 로컬 JSON 파일로 폴백하며, 무료 인스턴스에선 휘발됨)
+      - key: DATABASE_URL
+        fromDatabase:
+          name: decision-ai-db
+          property: connectionString
       # AI 해석 레이어를 켜려면 Render 대시보드에서 값을 입력하세요.
       # 미설정 시 규칙 기반 해석으로 동작합니다.
       - key: ANTHROPIC_API_KEY
         sync: false
+
+databases:
+  - name: decision-ai-db
+    plan: free
+    databaseName: decision_ai
+    user: decision_ai
