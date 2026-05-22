@@ -1,0 +1,9 @@
+fastapi>=0.110
+uvicorn[standard]>=0.27
+pydantic>=2.6
+# Optional: enables the LLM narrative layer. Falls back to a deterministic
+# heuristic when not installed or when ANTHROPIC_API_KEY is unset.
+anthropic>=0.40
+# Dev/test only
+pytest>=8.0
+httpx>=0.27
